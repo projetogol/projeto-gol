@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJETO GOL — QUESTIONÁRIO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a56 0%, #ff7e3f 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #ff7e3f;
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        input[type="email"],
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="email"]:focus,
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff7e3f;
+            box-shadow: 0 0 0 3px rgba(255, 126, 63, 0.1);
+        }
+        
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .radio-item,
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .radio-item:hover,
+        .checkbox-item:hover {
+            background: #f8f8f8;
+        }
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .skill-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            background: white;
+            transition: all 0.2s;
+        }
+        
+        .skill-item:hover {
+            background: #f8f8f8;
+            border-color: #ff7e3f;
+        }
+        
+        .skill-item input:checked + span {
+            font-weight: 600;
+            color: #ff7e3f;
+        }
+        
+        .skill-item input:checked {
+            accent-color: #ff7e3f;
+        }
+        
+        .stage {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9ff;
+            border-left: 4px solid #ff7e3f;
+            border-radius: 6px;
+        }
+        
+        .stage-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ff7e3f;
+            font-size: 13px;
+        }
+        
+        .counter {
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #f8f9ff;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        th:first-child,
+        td:first-child {
+            text-align: left;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit {
+            background: #ff7e3f;
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            background: #ff6a1f;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 126, 63, 0.3);
+        }
+        
+        .btn-reset {
+            background: #ecf0f1;
+            color: #333;
+        }
+        
+        .btn-reset:hover {
+            background: #d5dbdb;
+        }
+        
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #d4edda;
+            border: 1px solid #28a745;
+            border-radius: 6px;
+            color: #155724;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .error-message {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 6px;
+            color: #721c24;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PROJETO GOL — QUESTIONÁRIO</h1>
+            <p class="subtitle"><span class="required">*</span> Indica uma pergunta obrigatória</p>
+        </header>
+
+        <form id="mainForm">
+            <!-- DADOS BÁSICOS -->
+            <div class="form-section">
+                <div class="section-title">Dados Pessoais</div>
+                
+                <div class="form-group">
+                    <label for="email">1. E-mail <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nome">2. Nome <span class="required">*</span></label>
+                    <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="idade">3. Idade <span class="required">*</span></label>
+                        <input type="number" id="idade" name="idade" placeholder="Ex: 16" min="14" max="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="escola">4. Escola <span class="required">*</span></label>
+                        <input type="text" id="escola" name="escola" placeholder="Nome da escola" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="serie">5. Série/Ano <span class="required">*</span></label>
+                    <select id="serie" name="serie" required>
+                        <option value="">Selecione</option>
+                        <option value="1º Ensino Médio">1º Ensino Médio</option>
+                        <option value="2º Ensino Médio">2º Ensino Médio</option>
+                        <option value="3º Ensino Médio">3º Ensino Médio</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>6. Você já participou de algum Programa de Orientação Profissional antes? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="programa_anterior" value="Sim" required>
+                            <span>Sim</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="programa_anterior" value="Não" required>
+                            <span>Não</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTE 1 -->
+            <div class="form-section">
+                <div class="section-title">Parte 1 — Escolha uma alternativa</div>
+                <p style="color: #666; font-size: 13px; margin-bottom: 20px;">Para cada pergunta, marque a opção que você considera mais importante para uma empresa:</p>
+
+                <div class="form-group">
+                    <label>7. Você sabe identificar seus principais talentos e habilidades? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="talentos_habilidades" value="Sim" required>
+                            <span>Sim</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="talentos_habilidades" value="Não" required>
+                            <span>Não</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>8. Já teve a oportunidade de experimentar diferentes áreas profissionais na prática? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="experimentou_areas" value="Sim" required>
+                            <span>Sim</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="experimentou_areas" value="Não" required>
+                            <span>Não</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>9. Você sabe o que o mercado de trabalho exige de você? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="conhece_mercado" value="Sim" required>
+                            <span>Sim</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="conhece_mercado" value="Não" required>
+                            <span>Não</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>10. Você sabe como se comportar em um ambiente profissional? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="comportamento_profissional" value="Sim" required>
+                            <span>Sim</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="comportamento_profissional" value="Não" required>
+                            <span>Não</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>11. Você sabe dizer a diferença entre Hard Skills e Soft Skills? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="diferenca_skills" value="Sim" required>
+                            <span>Sim</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="diferenca_skills" value="Não" required>
+                            <span>Não</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>12. O que é mais difícil de ensinar dentro de uma empresa? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="mais_dificil_ensinar" value="Como agir dentro do ambiente de trabalho" required>
+                            <span>Como agir dentro do ambiente de trabalho</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="mais_dificil_ensinar" value="Como usar um equipamento específico" required>
+                            <span>Como usar um equipamento específico</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="mais_dificil_ensinar" value="Não sei" required>
+                            <span>Não sei</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTE 2 -->
+            <div class="form-section">
+                <div class="section-title">Parte 2 — Habilidades Profissionais</div>
+                <p style="color: #666; font-size: 13px; margin-bottom: 20px;">13. Quais as habilidades mais valorizadas pelo mercado de trabalho? Siga o processo de seleção:</p>
+
+                <div id="stage1" class="stage">
+                    <div class="stage-title">Etapa 1: Escolha 10 habilidades</div>
+                    <div class="skill-grid">
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Comunicação">
+                            <span>Comunicação</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Liderança">
+                            <span>Liderança</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Trabalho em equipe">
+                            <span>Trabalho em equipe</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Resolução de problemas">
+                            <span>Resolução de problemas</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Pensamento crítico">
+                            <span>Pensamento crítico</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Criatividade">
+                            <span>Criatividade</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Adaptabilidade">
+                            <span>Adaptabilidade</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Gestão de tempo">
+                            <span>Gestão de tempo</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Empatia">
+                            <span>Empatia</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Inteligência emocional">
+                            <span>Inteligência emocional</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Microsoft Excel">
+                            <span>Microsoft Excel</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Programação">
+                            <span>Programação</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Análise de dados">
+                            <span>Análise de dados</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Design gráfico">
+                            <span>Design gráfico</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Marketing digital">
+                            <span>Marketing digital</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Negociação">
+                            <span>Negociação</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Escuta ativa">
+                            <span>Escuta ativa</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Iniciativa">
+                            <span>Iniciativa</span>
+                        </label>
+                        <label class="skill-item">
+                            <input type="checkbox" class="skill-level1" value="Confiabilidade">
+                            <span>Confiabilidade</span>
+                        </label>
+                    </div>
+                    <div class="counter"><span id="count1">0</span>/10 selecionadas</div>
+                </div>
+
+                <div id="stage2" class="stage hidden">
+                    <div class="stage-title">Etapa 2: Escolha 5 entre as 10 selecionadas</div>
+                    <div class="skill-grid" id="stage2-options"></div>
+                    <div class="counter"><span id="count2">0</span>/5 selecionadas</div>
+                </div>
+
+                <div id="stage3" class="stage hidden">
+                    <div class="stage-title">Etapa 3: Escolha 3 entre as 5 selecionadas</div>
+                    <div class="skill-grid" id="stage3-options"></div>
+                    <div class="counter"><span id="count3">0</span>/3 selecionadas</div>
+                </div>
+            </div>
+
+            <!-- PARTE 3 -->
+            <div class="form-section">
+                <div class="section-title">Parte 3 — Ordene por importância</div>
+                <label style="display: block; margin-bottom: 15px;">14. O que mais ajuda um jovem a se destacar em um processo seletivo? <span class="required">*</span></label>
+                <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Coloque 1º, 2º ou 3º no espaço ao lado de cada item, do mais importante para o menos importante para uma empresa ao contratar um jovem aprendiz:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Habilidade/Característica</th>
+                            <th>1º</th>
+                            <th>2º</th>
+                            <th>3º</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Disposição para aprender</td>
+                            <td><input type="radio" name="ranking_disposicao" value="1º" required></td>
+                            <td><input type="radio" name="ranking_disposicao" value="2º" required></td>
+                            <td><input type="radio" name="ranking_disposicao" value="3º" required></td>
+                        </tr>
+                        <tr>
+                            <td>Experiência anterior</td>
+                            <td><input type="radio" name="ranking_experiencia" value="1º" required></td>
+                            <td><input type="radio" name="ranking_experiencia" value="2º" required></td>
+                            <td><input type="radio" name="ranking_experiencia" value="3º" required></td>
+                        </tr>
+                        <tr>
+                            <td>Ter um bom vocabulário</td>
+                            <td><input type="radio" name="ranking_vocabulario" value="1º" required></td>
+                            <td><input type="radio" name="ranking_vocabulario" value="2º" required></td>
+                            <td><input type="radio" name="ranking_vocabulario" value="3º" required></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- BOTÕES -->
+            <div class="buttons">
+                <button type="reset" class="btn-reset">Limpar</button>
+                <button type="submit" class="btn-submit">Enviar Formulário</button>
+            </div>
+
+            <div class="success-message">
+                ✓ Formulário enviado com sucesso! Obrigado por responder.
+            </div>
+            <div class="error-message">
+                ✗ Erro ao enviar o formulário. Por favor, tente novamente.
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let selectedSkills = {
+            stage1: [],
+            stage2: [],
+            stage3: []
+        };
+
+        // SUBSTITUA AQUI PELA SUA URL DE DEPLOYMENT
+        const WEB_APP_URL = "https://script.google.com/macros/d/15VypoJgZY97pWN-ei9uIpbdGwAI-jPQlFr-3Y3v1zYc/edit?gid=0#gid=0/usercopy=true";
+
+        // Manipuladores de Habilidades
+        document.querySelectorAll('.skill-level1').forEach(checkbox => {
+            checkbox.addEventListener('change', handleStage1Change);
+        });
+
+        function handleStage1Change() {
+            selectedSkills.stage1 = Array.from(document.querySelectorAll('.skill-level1:checked')).map(el => el.value);
+            document.getElementById('count1').textContent = selectedSkills.stage1.length;
+            
+            if (selectedSkills.stage1.length === 10) {
+                showStage2();
+            } else if (selectedSkills.stage1.length < 10) {
+                document.getElementById('stage2').classList.add('hidden');
+                document.getElementById('stage3').classList.add('hidden');
+                selectedSkills.stage2 = [];
+                selectedSkills.stage3 = [];
+            }
+        }
+
+        function showStage2() {
+            const stage2Options = document.getElementById('stage2-options');
+            stage2Options.innerHTML = '';
+            
+            selectedSkills.stage1.forEach(skill => {
+                const label = document.createElement('label');
+                label.className = 'skill-item';
+                label.innerHTML = `
+                    <input type="checkbox" class="skill-level2" value="${skill}">
+                    <span>${skill}</span>
+                `;
+                label.querySelector('input').addEventListener('change', handleStage2Change);
+                stage2Options.appendChild(label);
+            });
+            
+            document.getElementById('stage2').classList.remove('hidden');
+        }
+
+        function handleStage2Change() {
+            selectedSkills.stage2 = Array.from(document.querySelectorAll('.skill-level2:checked')).map(el => el.value);
+            document.getElementById('count2').textContent = selectedSkills.stage2.length;
+            
+            if (selectedSkills.stage2.length === 5) {
+                showStage3();
+            } else if (selectedSkills.stage2.length < 5) {
+                document.getElementById('stage3').classList.add('hidden');
+                selectedSkills.stage3 = [];
+            }
+        }
+
+        function showStage3() {
+            const stage3Options = document.getElementById('stage3-options');
+            stage3Options.innerHTML = '';
+            
+            selectedSkills.stage2.forEach(skill => {
+                const label = document.createElement('label');
+                label.className = 'skill-item';
+                label.innerHTML = `
+                    <input type="checkbox" class="skill-level3" value="${skill}">
+                    <span>${skill}</span>
+                `;
+                label.querySelector('input').addEventListener('change', handleStage3Change);
+                stage3Options.appendChild(label);
+            });
+            
+            document.getElementById('stage3').classList.remove('hidden');
+        }
+
+        function handleStage3Change() {
+            selectedSkills.stage3 = Array.from(document.querySelectorAll('.skill-level3:checked')).map(el => el.value);
+            document.getElementById('count3').textContent = selectedSkills.stage3.length;
+        }
+
+        // Envio do Formulário
+        document.getElementById('mainForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(document.getElementById('mainForm'));
+            const data = Object.fromEntries(formData);
+            
+            // Adicionar habilidades
+            data.skills_top10 = selectedSkills.stage1.join('; ');
+            data.skills_top5 = selectedSkills.stage2.join('; ');
+            data.skills_top3 = selectedSkills.stage3.join('; ');
+            data.timestamp = new Date().toLocaleString('pt-BR');
+            
+            try {
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    document.querySelector('.success-message').style.display = 'block';
+                    document.getElementById('mainForm').style.display = 'none';
+                    setTimeout(() => {
+                        document.getElementById('mainForm').reset();
+                        document.getElementById('mainForm').style.display = 'block';
+                        document.querySelector('.success-message').style.display = 'none';
+                        location.reload();
+                    }, 3000);
+                } else {
+                    throw new Error('Erro na resposta');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                document.querySelector('.error-message').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
